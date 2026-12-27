@@ -19,6 +19,11 @@ public static class Responses
     /// <returns>A TimeoutResponse.</returns>
     public static IResponse Timeout() => new TimeoutResponse();
     /// <summary>
+    /// Create a response that simulates a request failure by throwing an <see cref="HttpRequestException"/>.
+    /// </summary>
+    /// <returns>An ExceptionResponse.</returns>
+    public static IResponse Exception() => new ExceptionResponse();
+    /// <summary>
     /// Create a response that delays the real response.
     /// </summary>
     /// <param name="delayedResponse">The response that should be delayed.</param>

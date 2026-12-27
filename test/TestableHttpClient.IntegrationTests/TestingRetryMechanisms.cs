@@ -18,7 +18,7 @@ public sealed class TestingRetryMechanisms
         using TestableHttpMessageHandler testableHttpMessageHandler = new();
         testableHttpMessageHandler.RespondWith(
             Sequenced(
-                StatusCode(HttpStatusCode.ServiceUnavailable),
+                Responses.Exception(),
                 StatusCode(HttpStatusCode.ServiceUnavailable),
                 StatusCode(HttpStatusCode.OK)
                 ));
