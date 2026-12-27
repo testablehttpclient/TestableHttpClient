@@ -15,6 +15,17 @@ public sealed class ResponsesTests
     }
 
     [Fact]
+    public async Task Exception_ThrowsANewHttpRequestExceptionForEachRequest()
+    {
+        var sut = Responses.Exception();
+
+        var first = await Assert.ThrowsAsync<HttpRequestException>(() => sut.TestAsync());
+        var second = await Assert.ThrowsAsync<HttpRequestException>(() => sut.TestAsync());
+
+        Assert.NotSame(first, second);
+    }
+
+    [Fact]
     public void StatusCode_ReturnsStatusCodeResponse()
     {
         var sut = StatusCode(HttpStatusCode.Ambiguous);
